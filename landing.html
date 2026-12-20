@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog Produk | Beranda</title>
+    <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+    <header class="nav">
+        <div class="wrap">
+            <a class="brand" href="./landing.html">Katalog Produk</a>
+            <nav class="nav-links">
+                <a class="btn" id="nav-masuk" href="./login.html">Masuk</a>
+                <a class="btn btn-primary" id="nav-daftar" href="./register.html">Daftar</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="wrap">
+                <h1>Kelola katalog produk dengan aman.</h1>
+                <p>Aplikasi katalog produk dengan autentikasi JWT, pembagian hak akses admin dan user, serta pencarian produk yang cepat.</p>
+                <a class="btn btn-primary" id="cta" href="./register.html">Mulai sekarang</a>
+            </div>
+        </section>
+
+        <section>
+            <div class="wrap">
+                <h2>Fitur utama</h2>
+                <div class="grid">
+                    <div class="item"><h3>Login aman</h3><p>Autentikasi JWT. Token dikirim lewat header Authorization dan sesi berakhir otomatis saat token tidak valid.</p></div>
+                    <div class="item"><h3>Hak akses berbasis peran</h3><p>Admin dapat menambah, mengubah, dan menghapus produk. User hanya dapat melihat katalog.</p></div>
+                    <div class="item"><h3>Pencarian cepat</h3><p>Cari produk secara langsung, dengan pagination dan validasi input di sisi klien.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="alt">
+            <div class="wrap">
+                <h2>Cara menggunakan</h2>
+                <div class="grid steps">
+                    <div class="item step"><h3>Daftar</h3><p>Buat akun dengan username, email, dan password.</p></div>
+                    <div class="item step"><h3>Masuk</h3><p>Login untuk mendapatkan akses ke katalog.</p></div>
+                    <div class="item step"><h3>Kelola katalog</h3><p>Lihat dan cari produk. Admin dapat mengubah data.</p></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="wrap">Tugas Dasar Pemrograman Backend dan Frontend, Pertemuan 12. STIKOM PGRI Banyuwangi.</div>
+    </footer>
+
+    <script type="module">
+        import { getToken } from './assets/js/auth.js';
+        // Pengguna yang sudah login langsung diarahkan ke dashboard
+        if (getToken()) {
+            const masuk = document.getElementById('nav-masuk');
+            masuk.textContent = 'Buka dashboard';
+            masuk.href = './index.html';
+            document.getElementById('nav-daftar').remove();
+            const cta = document.getElementById('cta');
+            cta.textContent = 'Buka dashboard';
+            cta.href = './index.html';
+        }
+    </script>
+</body>
+</html>
